@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Builder for AI Coding Help</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Prompt Builder for AI</h1>
+            <p class="subtitle">Genera prompts estructurados para obtener ayuda de IA en programación</p>
+        </header>
+
+        <main>
+            <div class="app-container">
+                <!-- Sección de configuración -->
+                <section class="config-section">
+                    <h2>Configuración del Prompt</h2>
+                    
+                    <div class="form-group">
+                        <label for="problem">PROBLEMA A RESOLVER</label>
+                        <textarea id="problem" placeholder="Describe el problema o error que estás enfrentando (error de consola, bug, mejora solicitada, etc.)"></textarea>
+                        <div class="char-count" id="problem-char-count">0 caracteres</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="help-type">TIPO DE AYUDA SOLICITADA</label>
+                        <select id="help-type">
+                            <option value="corregir">Corregir error</option>
+                            <option value="optimizar">Optimizar código</option>
+                            <option value="refactorizar">Refactorizar</option>
+                            <option value="explicar">Explicar funcionamiento</option>
+                            <option value="revisar">Revisar seguridad</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- Sección de archivos -->
+                <section class="files-section">
+                    <div class="section-header">
+                        <h2>ARCHIVOS DE CÓDIGO</h2>
+                        <button id="add-file-btn" class="btn-primary">+ Agregar archivo</button>
+                    </div>
+                    
+                    <div class="files-container" id="files-container">
+                        <!-- Los archivos se generarán dinámicamente aquí -->
+                    </div>
+                    
+                    <div class="empty-state" id="empty-files-state">
+                        <p>No hay archivos agregados aún.</p>
+                        <p>Haz clic en "Agregar archivo" para añadir tu código.</p>
+                    </div>
+                </section>
+
+                <!-- Sección de resultado -->
+                <section class="result-section">
+                    <div class="section-header">
+                        <h2>PROMPT GENERADO</h2>
+                        <button id="copy-btn" class="btn-primary">📋 Copiar al portapapeles</button>
+                    </div>
+                    
+                    <div class="prompt-container">
+                        <pre id="prompt-output">CONTEXTO
+Esta es una aplicación para generar prompts para IAs que asisten en tareas de programación.
+
+PROBLEMA A RESOLVER
+[Describe tu problema aquí]
+
+ARCHIVOS RELACIONADOS
+[Archivos de código aparecerán aquí]
+
+REQUERIMIENTOS
+- No inventar código inexistente
+- Respetar la estructura actual
+- Explicar los cambios realizados</pre>
+                    </div>
+                    
+                    <div class="actions">
+                        <button id="generate-btn" class="btn-primary">🔄 Generar Prompt</button>
+                        <button id="clear-btn" class="btn-secondary">🗑️ Limpiar Todo</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>Prompt Builder for AI • 100% Frontend • Los datos se guardan automáticamente en tu navegador</p>
+        </footer>
+    </div>
+
+    <!-- Template para archivos -->
+    <template id="file-template">
+        <div class="file-item">
+            <div class="file-header">
+                <input type="text" class="file-name" placeholder="nombre_del_archivo.ext" value="">
+                <button class="btn-icon delete-file-btn" title="Eliminar archivo">×</button>
+            </div>
+            <textarea class="file-content" placeholder="Pega el código del archivo aquí..."></textarea>
+            <div class="char-count">0 caracteres</div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
